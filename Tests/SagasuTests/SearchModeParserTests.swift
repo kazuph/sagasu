@@ -121,10 +121,10 @@ func parsesGHQOnlyPrefixBeforeGitHubGlobalPrefix() {
 
 @Test
 func parsesLinearIssuePrefix() {
-    let parsed = SearchModeParser.parse("l MON-123")
+    let parsed = SearchModeParser.parse("l EXA-123")
 
     #expect(parsed.mode == .linearIssues)
-    #expect(parsed.query == "MON-123")
+    #expect(parsed.query == "EXA-123")
     #expect(parsed.clipboardImageOnly == false)
 }
 

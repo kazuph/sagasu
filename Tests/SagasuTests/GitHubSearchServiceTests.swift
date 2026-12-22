@@ -12,10 +12,10 @@ func githubURLFromGHQPathSupportsGitHubHostPrefix() {
 
 @Test
 func githubURLFromGHQPathSupportsOwnerRepositoryPair() {
-    let url = GitHubSearchService.githubURL(fromGHQPath: "monocorp-jp/beiju-MOE-PoC")
+    let url = GitHubSearchService.githubURL(fromGHQPath: "example-org/sample-MOE-PoC")
 
-    #expect(url?.absoluteString == "https://github.com/monocorp-jp/beiju-MOE-PoC")
-    #expect(GitHubSearchService.repositoryName(fromGHQPath: "monocorp-jp/beiju-MOE-PoC") == "monocorp-jp/beiju-MOE-PoC")
+    #expect(url?.absoluteString == "https://github.com/example-org/sample-MOE-PoC")
+    #expect(GitHubSearchService.repositoryName(fromGHQPath: "example-org/sample-MOE-PoC") == "example-org/sample-MOE-PoC")
 }
 
 @Test

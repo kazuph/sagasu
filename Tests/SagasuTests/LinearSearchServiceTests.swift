@@ -10,19 +10,19 @@ func linearSearchDecodesIssueSearchResults() throws {
         "searchIssues": {
           "nodes": [
             {
-              "identifier": "MON-123",
+              "identifier": "EXA-123",
               "title": "Fix launcher search",
-              "url": "https://linear.app/mono/issue/MON-123/fix-launcher-search",
+              "url": "https://linear.app/example/issue/EXA-123/fix-launcher-search",
               "team": {
-                "key": "MON",
-                "name": "Monocorp"
+                "key": "EXA",
+                "name": "Example"
               },
               "state": {
                 "name": "In Progress",
                 "type": "started"
               },
               "assignee": {
-                "name": "Kazuhiro"
+                "name": "Sample User"
               }
             }
           ]
@@ -34,9 +34,9 @@ func linearSearchDecodesIssueSearchResults() throws {
     let results = try LinearSearchService.searchResults(from: data)
 
     #expect(results.count == 1)
-    #expect(results[0].title == "MON-123 Fix launcher search")
-    #expect(results[0].subtitle == "MON · In Progress · Kazuhiro")
-    #expect(results[0].detail == "https://linear.app/mono/issue/MON-123/fix-launcher-search")
+    #expect(results[0].title == "EXA-123 Fix launcher search")
+    #expect(results[0].subtitle == "EXA · In Progress · Sample User")
+    #expect(results[0].detail == "https://linear.app/example/issue/EXA-123/fix-launcher-search")
 }
 
 @Test
@@ -47,42 +47,42 @@ func linearSearchFiltersDoneAndSortsByWorkflowPriority() throws {
         "searchIssues": {
           "nodes": [
             {
-              "identifier": "MON-1",
+              "identifier": "EXA-1",
               "title": "Backlog item",
-              "url": "https://linear.app/mono/issue/MON-1/backlog-item",
-              "team": { "key": "MON", "name": "Monocorp" },
+              "url": "https://linear.app/example/issue/EXA-1/backlog-item",
+              "team": { "key": "EXA", "name": "Example" },
               "state": { "name": "Backlog", "type": "backlog" },
               "assignee": null
             },
             {
-              "identifier": "MON-2",
+              "identifier": "EXA-2",
               "title": "Done item",
-              "url": "https://linear.app/mono/issue/MON-2/done-item",
-              "team": { "key": "MON", "name": "Monocorp" },
+              "url": "https://linear.app/example/issue/EXA-2/done-item",
+              "team": { "key": "EXA", "name": "Example" },
               "state": { "name": "Done", "type": "completed" },
               "assignee": null
             },
             {
-              "identifier": "MON-3",
+              "identifier": "EXA-3",
               "title": "Todo item",
-              "url": "https://linear.app/mono/issue/MON-3/todo-item",
-              "team": { "key": "MON", "name": "Monocorp" },
+              "url": "https://linear.app/example/issue/EXA-3/todo-item",
+              "team": { "key": "EXA", "name": "Example" },
               "state": { "name": "Todo", "type": "unstarted" },
               "assignee": null
             },
             {
-              "identifier": "MON-4",
+              "identifier": "EXA-4",
               "title": "In Progress item",
-              "url": "https://linear.app/mono/issue/MON-4/in-progress-item",
-              "team": { "key": "MON", "name": "Monocorp" },
+              "url": "https://linear.app/example/issue/EXA-4/in-progress-item",
+              "team": { "key": "EXA", "name": "Example" },
               "state": { "name": "In Progress", "type": "started" },
               "assignee": null
             },
             {
-              "identifier": "MON-5",
+              "identifier": "EXA-5",
               "title": "Human Review item",
-              "url": "https://linear.app/mono/issue/MON-5/human-review-item",
-              "team": { "key": "MON", "name": "Monocorp" },
+              "url": "https://linear.app/example/issue/EXA-5/human-review-item",
+              "team": { "key": "EXA", "name": "Example" },
               "state": { "name": "Human Review", "type": "started" },
               "assignee": null
             }
@@ -95,10 +95,10 @@ func linearSearchFiltersDoneAndSortsByWorkflowPriority() throws {
     let results = try LinearSearchService.searchResults(from: data)
 
     #expect(results.map(\.title) == [
-        "MON-5 Human Review item",
-        "MON-4 In Progress item",
-        "MON-3 Todo item",
-        "MON-1 Backlog item"
+        "EXA-5 Human Review item",
+        "EXA-4 In Progress item",
+        "EXA-3 Todo item",
+        "EXA-1 Backlog item"
     ])
 }
 
